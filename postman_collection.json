@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "KuberiAI-like Gold Workflow",
+    "_postman_id": "2cc1092d-25a1-4ac8-afe1-b300104265b3",
+    "description": "Two-API flow: /ask (NLP + nudge) and /purchase (mock purchase + DB entry)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\": \"u123\", \"name\": \"Diksha\", \"phone\": \"+91XXXXXXXXXX\"}"
+        },
+        "url": "{{baseUrl}}/user"
+      }
+    },
+    {
+      "name": "Ask (Gold)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\": \"u123\", \"question\": \"Is digital gold a good investment?\"}"
+        },
+        "url": "{{baseUrl}}/ask"
+      }
+    },
+    {
+      "name": "Ask (Gold + buy intent)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\": \"u123\", \"question\": \"What is today gold rate and buy \\u20b910\"}"
+        },
+        "url": "{{baseUrl}}/ask"
+      }
+    },
+    {
+      "name": "Purchase \u20b910",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\": \"u123\", \"amount\": 10}"
+        },
+        "url": "{{baseUrl}}/purchase"
+      }
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/purchases/u123"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}

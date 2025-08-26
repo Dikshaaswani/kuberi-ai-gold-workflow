@@ -1,0 +1,30 @@
+{
+  "name": "kuberiai-gold-workflow",
+  "version": "1.0.0",
+  "description": "Two-API workflow emulating KuberiAI gold investment flow (NLP + purchase)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "postinstall": "node -e \"console.log('Ready')\""
+  },
+  "keywords": [
+    "gold",
+    "digital-gold",
+    "api",
+    "express",
+    "sqlite",
+    "mlm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "morgan": "^1.10.0",
+    "nanoid": "^5.0.7"
+  }
+}
